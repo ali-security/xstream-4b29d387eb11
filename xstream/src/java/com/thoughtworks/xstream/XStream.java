@@ -664,6 +664,8 @@ public class XStream {
         denyTypeHierarchyDynamically("javax.activation.DataSource");
         denyTypeHierarchyDynamically("javax.sql.rowset.BaseRowSet");
         allowTypeHierarchy(Exception.class);
+        denyTypesByWildcard(new String[]{ "sun.reflect.**", "sun.tracing.**", "com.sun.corba.**" });
+        denyTypesByRegExp(new String[]{ ".*\\.ws\\.client\\.sei\\..*", ".*\\$ProxyLazyValue", "com\\.sun\\.jndi\\..*Enumerat(?:ion|or)", ".*\\$URLData", ".*\\.xsltc\\.trax\\.TemplatesImpl" });
         securityInitialized = false;
     }
 
